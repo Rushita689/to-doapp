@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Confetti + Toast -->
+  <canvas id="confettiCanvas"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <!-- App Bar -->
+  <header class="appbar">
+    <div class="inner">
+      <div class="app-title">✨ To-Do</div>
+      <div class="search-sort">
+        <input id="search" class="input search" placeholder="Search tasks…">
+        <select id="sort" class="input" style="max-width:170px">
+          <option value="created">Created</option>
+          <option value="alpha">A–Z</option>
+          <option value="due">Due date</option>
+        </select>
+      </div>
+      <div class="kpis">
+        <div id="kpiPending" class="kpi">⏳ 0 pending</div>
+        <div id="kpiDone" class="kpi">✅ 0 done</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Category Tabs -->
+    <div id="categoryTabs" class="tabs">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="work">Work</button>
+      <button class="tab" data-cat="personal">Personal</button>
+      <button class="tab" data-cat="birthday">Birthday</button>
+      <button class="tab" data-cat="wishlist">Wishlist</button>
+      <button class="tab" data-cat="custom">+ Custom</button>
+    </div>
+
+    <!-- Tasks -->
+    <section id="secTasks" class="section">
+      <div class="header">
+        <h2>Tasks</h2>
+        <span class="badge">Tap ＋ to add a task</span>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <div id="emptyTasks" class="empty hidden">No tasks yet. Add one with ＋</div>
+    </section>
+
+    <!-- Calendar -->
+    <section id="secCalendar" class="section hidden">
+      <div class="header"><h2>Calendar</h2></div>
+      <div id="calendar" class="card calendar"></div>
+    </section>
+
+    <!-- Performance -->
+    <section id="secPerformance" class="section hidden">
+      <div class="header"><h2>Performance</h2></div>
+      <div class="perf-grid">
+        <div class="card canvas-card">
+          <canvas id="weeklyChart" width="800" height="260" style="width:100%"></canvas>
+        </div>
+        <div class="card" style="padding:14px">
+          <h3>Overview</h3>
+          <div style="height:6px"></div>
+          <div class="row">
+            <span class="badge">Completed: <b id="ovDone">0</b></span>
+            <span class="badge">Pending: <b id="ovPending">0</b></span>
+            <span class="badge">Best streak: <b id="ovStreak">0</b> 🔥</span>
+          </div>
+          <div style="height:10px"></div>
+          <h3>Pending now</h3>
+          <div id="pendingList" class="task-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section id="secProfile" class="section hidden">
+      <div class="header"><h2>Profile & Settings</h2></div>
+      <div class="profile-grid">
+        <div class="card widget">
+          <h3>Theme</h3>
+          <div class="row" style="margin-top:8px">
+            <button class="btn" data-theme="purple">Purple</button>
+            <button class="btn" data-theme="cyan">Cyan</button>
+            <button class="btn" data-theme="amber">Amber</button>
+            <button class="btn" data-theme="red">Red</button>
+            <button class="btn" data-theme="green">Green</button>
+          </div>
+          <div style="height:10px"></div>
+          <label>Background</label>
+          <select id="bgPicker" class="input">
+            <option value="default">Soft gradients (default)</option>
+            <option value="glass">Glass white</option>
+            <option value="sunset">Sunset</option>
+            <option value="mint">Mint</option>
+          </select>
+        </div>
+
+        <div class="card widget">
+          <h3>Widgets</h3>
+          <div class="row" style="margin-top:6px">
+            <label class="badge"><input type="checkbox" id="wDate" checked> Date</label>
+            <label class="badge"><input type="checkbox" id="wQuote" checked> Motivation</label>
+            <label class="badge"><input type="checkbox" id="wMiniCal" checked> Mini Calendar</label>
+          </div>
+          <div class="widget-grid" style="margin-top:10px">
+            <div id="widDate" class="card widget"><h3 id="todayText">Today</h3></div>
+            <div id="widQuote" class="card widget"><div id="quoteText" class="quote">“You got this.”</div></div>
+            <div id="widMiniCal" class="card widget">
+              <div class="calendar"><div id="miniCalGrid" class="grid"></div></div>
+            </div>
+            <div class="card widget">
+              <h3>Account</h3>
+              <div class="row" style="margin-top:10px">
+                <button id="btnLogout" class="btn">Log out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-inner">
+      <button class="active" data-nav="secTasks">Tasks</button>
+      <button data-nav="secCalendar">Calendar</button>
+      <button data-nav="secPerformance">Performance</button>
+      <button data-nav="secProfile">Profile</button>
+    </div>
+  </div>
+
+  <!-- Floating Add -->
+  <button id="fab" class="fab" aria-label="Add Task">＋</button>
+
+  <!-- Add/Edit Task Sheet -->
+  <div id="sheet" class="sheet" aria-hidden="true">
+    <div class="panel">
+      <div style="display:flex; align-items:center; justify-content:space-between">
+        <h3 id="sheetTitle">Add Task</h3>
+        <button id="closeSheet" class="btn">Close</button>
+      </div>
+      <div class="divider"></div>
+
+      <div class="grid">
+        <div>
+          <label>Title</label>
+          <input id="tTitle" class="input" placeholder="What’s the task? e.g., Drink water 💧">
+        </div>
+        <div>
+          <label>Category</label>
+          <select id="tCategory" class="input">
+            <option value="personal">Personal</option>
+            <option value="work">Work</option>
+            <option value="birthday">Birthday</option>
+            <option value="wishlist">Wishlist</option>
+            <option value="custom">Custom…</option>
+          </select>
+          <input id="tCustomCat" class="input hidden" placeholder="Custom category name">
+        </div>
+        <div>
+          <label>Due date</label>
+          <input id="tDue" type="date" class="input">
+        </div>
+        <div>
+          <label>Templates</label>
+          <select id="tTemplate" class="input">
+            <option value="">Choose a template…</option>
+            <option value="Drink water 💧">Drink water 💧</option>
+            <option value="Sleep early 😴">Sleep early 😴</option>
+            <option value="Eat fruits 🍎">Eat fruits 🍎</option>
+            <option value="Keep reading 📚">Keep reading 📚</option>
+            <option value="Go shopping 🛍️">Go shopping 🛍️</option>
+            <option value="Study session 📖">Study session 📖</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Subtasks</label>
+          <div id="subList"></div>
+          <button id="addSub" class="btn" type="button">+ Add subtask</button>
+        </div>
+
+        <div>
+          <label>Repeat on days</label>
+          <div id="repeatDays" class="row"></div>
+        </div>
+
+        <div>
+          <label>Reminders (times)</label>
+          <div id="remList"></div>
+          <button id="addRem" class="btn" type="button">+ Add time</button>
+        </div>
+      </div>
+
+      <div style="height:8px"></div>
+      <div class="row">
+        <button id="saveTask" class="btn primary">Save task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

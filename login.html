@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login • To-Do</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="center-grid">
+    <section class="card auth-card">
+      <div class="brand"><div class="logo"></div><h2>Welcome back</h2></div>
+      <p class="muted">Log in to your planner ✨</p>
+
+      <div id="liMsg" class="muted" style="color:var(--ok); margin:6px 0; display:none"></div>
+
+      <label>Username</label>
+      <input id="liName" class="input" placeholder="your username" autocomplete="username" />
+
+      <div class="row" style="margin-top:8px">
+        <div style="flex:1">
+          <label>Password</label>
+          <input id="liPass" class="input" type="password" placeholder="your password" autocomplete="current-password" />
+        </div>
+        <div style="width:110px">
+          <label>Show</label>
+          <input id="liShow" type="checkbox" class="input" style="height:42px" />
+        </div>
+      </div>
+
+      <div id="liErr" class="muted" style="color:var(--danger); margin-top:6px; display:none"></div>
+
+      <div class="row" style="margin-top:12px">
+        <button id="liBtn" class="btn primary" style="flex:1">Login</button>
+        <a href="signup.html" class="btn" style="flex:1; text-decoration:none; justify-content:center">Sign up</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

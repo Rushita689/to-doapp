@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign up • To-Do</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="center-grid">
+    <section class="card auth-card">
+      <div class="brand"><div class="logo"></div><h2>Create account</h2></div>
+      <p class="muted">Plan beautifully. Stay consistent. 🪄</p>
+
+      <label>Username</label>
+      <input id="suName" class="input" placeholder="e.g., rushita" autocomplete="username" />
+
+      <div class="row" style="margin-top:8px">
+        <div style="flex:1">
+          <label>Password</label>
+          <input id="suPass" class="input" type="password" placeholder="Create a password" autocomplete="new-password" />
+        </div>
+        <div style="width:110px">
+          <label>Show</label>
+          <input id="suShow" type="checkbox" class="input" style="height:42px" />
+        </div>
+      </div>
+
+      <div id="suErr" class="muted" style="color:var(--danger); margin-top:6px; display:none"></div>
+      <div id="suOk" class="muted" style="color:var(--ok); margin-top:6px; display:none">Account created! Redirecting…</div>
+
+      <div class="row" style="margin-top:12px">
+        <button id="suBtn" class="btn primary" style="flex:1">Sign up</button>
+        <a href="login.html" class="btn" style="flex:1; text-decoration:none; justify-content:center">Log in</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="signup.js"></script>
+</body>
+</html>
